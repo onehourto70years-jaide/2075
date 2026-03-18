@@ -10,13 +10,29 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/store/authStore';
-import { dashboardApi } from '../../src/utils/api';
-import { DailySummary } from '../../src/types';
 import { Card } from '../../src/components/Card';
 import { ProgressRing } from '../../src/components/ProgressRing';
 import { MacroBar } from '../../src/components/MacroBar';
 import { LoadingScreen } from '../../src/components/LoadingScreen';
 import { useRouter } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL || '';
+
+interface DailySummary {
+  date: string;
+  nutrition: {
+    calories: { current: number; goal: number; percent: number };
+    protein: { current: number; unit: string };
+    carbs: { current: number; unit: string };
+    fat: { current: number; unit: string };
+  };
+  hydration: { current: number; goal: number; percent: number };
+  fitness?: { steps: number; steps_goal: number; steps_percent: number; workouts: number; calories_burned: number };
+  meals: Record<string, any[]>;
+  meals_logged: number;
+  water_logs: number;
+}
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -27,8 +43,17 @@ export default function HomeScreen() {
 
   const fetchSummary = async () => {
     try {
-      const data = await dashboardApi.getToday();
-      setSummary(data);
+      const token = await AsyncStorage.getItem('auth_token');
+      if (!token) return;
+      
+      const response = await fetch(`${API_URL}/api/dashboard/today`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      
+      if (response.ok) {
+        const data = await response.json();
+        setSummary(data);
+      }
     } catch (error) {
       console.error('Failed to fetch summary:', error);
     } finally {

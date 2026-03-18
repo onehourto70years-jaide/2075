@@ -19,9 +19,9 @@ export default function TabsLayout() {
         tabBarActiveTintColor: '#10B981',
         tabBarInactiveTintColor: '#64748B',
         tabBarLabelStyle: {
-          fontSize: 12,
+          fontSize: 11,
           fontWeight: '500',
-          marginTop: 4,
+          marginTop: 2,
         },
       }}
     >
@@ -30,46 +30,51 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="analyze"
-        options={{
-          title: 'Analyze',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="scan" size={size} color={color} />
+            <Ionicons name="home" size={22} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="tracker"
         options={{
-          title: 'Tracker',
+          title: 'Food',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="nutrition" size={size} color={color} />
+            <Ionicons name="nutrition" size={22} color={color} />
           ),
         }}
       />
       <Tabs.Screen
-        name="water"
+        name="fitness"
         options={{
-          title: 'Water',
+          title: 'Fitness',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="water" size={size} color={color} />
+            <Ionicons name="fitness" size={22} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="routine"
+        options={{
+          title: 'Routine',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="calendar" size={22} color={color} />
           ),
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
+          title: 'More',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+            <Ionicons name="menu" size={22} color={color} />
           ),
         }}
       />
+      <Tabs.Screen name="analyze" options={{ href: null }} />
+      <Tabs.Screen name="water" options={{ href: null }} />
+      <Tabs.Screen name="analytics" options={{ href: null }} />
+      <Tabs.Screen name="meal-planner" options={{ href: null }} />
+      <Tabs.Screen name="notifications" options={{ href: null }} />
     </Tabs>
   );
 }

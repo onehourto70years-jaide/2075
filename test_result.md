@@ -246,6 +246,114 @@ backend:
         agent: "testing"
         comment: "✅ GET /api/dashboard/weekly - Successfully returns 7-day weekly nutrition summary with daily data and averages for calories, protein, carbs, fat, and water intake."
 
+  - task: "Fitness Exercise Library API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/fitness/exercises - Successfully returns 20 predefined exercises with categories, calories per minute, and muscle groups."
+
+  - task: "Fitness Workout Logging API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/fitness/workouts - Successfully logs workout sessions with exercises, sets, reps, duration and calories. GET /api/fitness/workouts retrieves workout history."
+
+  - task: "Fitness Steps Tracking API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/fitness/steps - Logs daily steps with distance and calories. GET /api/fitness/steps/today returns today's progress with goal tracking."
+
+  - task: "Fitness Summary API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/fitness/summary/today - Returns comprehensive fitness summary including workouts, steps, calories burned, and progress towards goals."
+
+  - task: "AI Meal Planner API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/meal-planner/generate - Successfully generates AI-powered personalized meal plans with 7-day structure, nutrition targets, and dietary preferences. GET /api/meal-planner/plans retrieves saved meal plans."
+
+  - task: "Routine Templates API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/routine/templates - Returns 3 pre-built routine templates (productivity, fitness, student) with structured daily activities."
+
+  - task: "Routine Management API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ POST /api/routine/ and GET /api/routine/ - Successfully creates and retrieves user routines with activities, time slots, and priorities. Activity completion tracking working with adherence calculations."
+
+  - task: "Dashboard Monthly Analytics API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/dashboard/monthly - Returns comprehensive 30-day analytics with totals, averages, goal achievements, and daily breakdown for nutrition, fitness, and hydration."
+
+  - task: "Notification Settings API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "✅ GET /api/notifications/settings and PUT /api/notifications/settings - Successfully manages notification preferences for water, meals, workouts, routines, and summaries. GET /api/notifications/scheduled returns time-based notifications."
+
 frontend:
   - task: "Login Screen"
     implemented: true
@@ -334,14 +442,14 @@ frontend:
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
+  test_sequence: 2
   run_ui: false
 
 test_plan:
   current_focus:
-    - "Food Analysis API with AI"
-    - "Water Logging API"
-    - "Dashboard Today API"
+    - "AI Meal Planner API"
+    - "Routine Management API"
+    - "Fitness Summary API"
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -351,3 +459,5 @@ agent_communication:
     message: "NutriOS MVP implementation complete. Backend APIs all working: Auth (register, login, Google OAuth), Food Analysis (AI-powered with Gemini, USDA search), Food Logging, Water Tracking, Dashboard. Frontend screens all implemented: Login, Register, Home Dashboard, Food Analyzer, Food Tracker, Water Tracker, Profile. Manual curl tests confirm backend functionality. Screenshot tests confirm frontend UI is rendering correctly."
   - agent: "testing"
     message: "✅ Backend API Testing Complete - All 12 endpoints tested successfully: Authentication (register/login/me), Profile Updates, Food Analysis (AI+USDA), Food Logging/Search, Water Tracking, Dashboard Analytics. Created comprehensive test suite at /app/backend_test.py. All APIs functioning correctly with proper authentication, data validation, and response formatting. Only Google OAuth session exchange cannot be tested without valid session_id (system limitation)."
+  - agent: "testing"
+    message: "✅ Enhanced NutriOS Backend API Testing Complete - All 16 NEW endpoints tested successfully: Fitness Tracking (exercises, workouts, steps), AI Meal Planner (generation, retrieval), Routine Management (templates, CRUD, activity completion), Monthly Analytics, and Notification Settings. Total success rate: 100% (17/17 tests passed). Fixed ObjectId serialization issue in routine activity completion endpoint. All enhanced features are fully functional."
